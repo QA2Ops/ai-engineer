@@ -18,3 +18,7 @@ qwen3:8b    [tokens in 67 / out 214 | 9.0s | 24 tokens/s]
 Write a polite reply to a patient who wants to cancel an appointment
 qwen2.5:14b [tokens in 64 / out 116 | 8.5s | 14 tokens/s]
 qwen3:8b    [tokens in 66 / out 295 | 14.8s | 20 tokens/s]
+
+v1_vague: 0/10 correct
+v2_clear: 10/10 correct
+v3_examples: 10/10 correct

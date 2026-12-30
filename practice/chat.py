@@ -9,7 +9,7 @@ MODEL = os.environ["LLM_MODEL"]
 
 SYSTEM = (
     "You are a friendly, concise assistant. "
-    "Always reply in the same language the user writes in: English or Portuguese. "
+    "Always reply in the same language the user writes in: Arabic, English or Portuguese. "
     "If the user mixes languages, reply in the main language of their message."
 )
 
@@ -27,7 +27,7 @@ def new_history():
 def main():
     model = MODEL
     history = new_history()
-    print(f"Chat started with {MODEL}. Commands: /reset  /save  /quit")
+    print(f"Chat started with {model}. Commands: /reset  /save  /quit")
     while True:
         user_text = input("\nYou: ").strip()
         if not user_text:
