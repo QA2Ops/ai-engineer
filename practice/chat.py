@@ -25,6 +25,7 @@ def new_history():
     return [{"role": "system", "content": SYSTEM}]
 
 def main():
+    model = MODEL
     history = new_history()
     print(f"Chat started with {MODEL}. Commands: /reset  /save  /quit")
     while True:
@@ -40,13 +41,21 @@ def main():
         if user_text == "/save":
             save_transcript(history)
             continue
+        if user_text.startswith("/model"):
+            cmd = user_text.split()
+            if len(cmd) == 2:
+                model = cmd[1]
+                print(f"Now using {model}")
+            else:
+                print(f"Current model: {model}. Usage: /model qwen3:14b")
+            continue
 
         history.append({"role": "user", "content": user_text})
         print("Bot: ", end="", flush=True)
         start, parts, usage = time.time(), [], None
         try:
             stream = client.chat.completions.create(
-                model=MODEL, messages=history, max_tokens=1024,
+                model=model, messages=history, max_tokens=1024,
                 stream=True, stream_options={"include_usage": True},
             )
             for chunk in stream:
