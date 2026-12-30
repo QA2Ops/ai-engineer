@@ -41,3 +41,5 @@ LLM_MODEL=qwen3:14b
 update clinic docs > run ingest.py to update wisdom > run search_test.py to check correct classification
 rag.py has serach where symbol <=> is the cosine distance operator for pgvector, means a higher score is better
 
+faq_api and test_faq for validation
+check system prompt rules and test result options
