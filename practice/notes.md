@@ -43,3 +43,32 @@ rag.py has serach where symbol <=> is the cosine distance operator for pgvector,
 
 faq_api and test_faq for validation
 check system prompt rules and test result options
+
+qwen3:8b: 5/15 passed in 446s
+Fields that failed most: {'specialty': 5, 'date': 2, 'intent': 2, 'time_window': 1}
+qwen2.5:14b: 5/15 passed in 74s
+Fields that failed most: {'specialty': 7, 'intent': 2, 'date': 2, 'time_window': 1}
+qwen2.5:14b: 9/15 passed in 80s
+Fields that failed most: {'intent': 3, 'specialty': 3}
+
+
+
+========
+    system = (
+        f"Today is {now:%A %Y-%m-%d}. You extract details from messages sent to a clinic, as JSON.\n"
+        "Rules:\n"
+        "- Messages may be in English, Portuguese or a mix of both.\n"
+        "- Use null for anything the patient did not say. Never guess a name.\n"
+        "- If a message asks two things, intent is the booking-related one (book, reschedule or cancel).\n"
+        "- specialty is inferred from words like dentist/dentista/teeth, skin/pele/acne, child/son/daughter/criança/filho, GP/check-up/clínico geral.\n"
+        "- date is YYYY-MM-DD, resolved from words like tomorrow/amanhã or Monday/segunda.\n"
+        "- time_window is morning (before 12:00/manhã), afternoon (12:00-17:00/tarde), evening (after 17:00/noite).\n"
+        "- missing_fields lists which of patient_name, specialty, date, time_window are still unknown for book or reschedule intents. Empty list for other intents.\n"
+        "- Always reply with valid JSON that matches the schema. Do not add any extra text.\n"
+        "- questions about clinic INFORMATION insurance, prices, payment, hours, doctors, location, services. Most messages ending in '?' that are not about booking, moving or cancelling are questions."
+    )
+=========
+What is the difference between a workflow and an agent?
+
+When would a simple workflow be better for a clinic?
+Why limit the number of loop steps?

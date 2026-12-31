@@ -3,6 +3,8 @@ from fastapi import FastAPI
 from pydantic import BaseModel
 from rag import llm, search      # rag.py already loaded .env and connects to PostgreSQL
 
+# run this with `uvicorn practice.faq_api:app --reload --port 8001` and then visit http://localhost:8001/docs
+
 MODEL = os.environ["LLM_MODEL"]
 
 SYSTEM = """You are the front-desk assistant of Sunrise Family Clinic.
