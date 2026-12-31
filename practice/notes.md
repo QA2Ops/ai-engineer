@@ -68,7 +68,6 @@ Fields that failed most: {'intent': 3, 'specialty': 3}
         "- questions about clinic INFORMATION insurance, prices, payment, hours, doctors, location, services. Most messages ending in '?' that are not about booking, moving or cancelling are questions."
     )
 =========
-What is the difference between a workflow and an agent?
-
-When would a simple workflow be better for a clinic?
-Why limit the number of loop steps?
+workflow: extract details -> check availability -> reply
+agent: model decide steps based on goal and toolset
+workflow better when costly mistake: appointment reminder, faq answers, emergency words, checks and confirmations
